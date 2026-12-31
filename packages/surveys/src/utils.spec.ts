@@ -15,7 +15,7 @@ jest.mock("@lookit/data", () => ({
 /**
  * Helper function to generate a trial object.
  *
- * @param values - Additonal paramters added to trial object
+ * @param values - Additional parameters added to trial object
  * @returns Trial object
  */
 const getTrial = (values: Record<string, string | boolean | undefined> = {}) =>

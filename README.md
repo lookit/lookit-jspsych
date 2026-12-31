@@ -4,7 +4,7 @@
 [![Github Actions build](https://github.com/lookit/lookit-jspsych/actions/workflows/build.yml/badge.svg)](https://github.com/lookit/lookit-jspsych/actions/workflows/build.yml)
 [![Github Actions release](https://github.com/lookit/lookit-jspsych/actions/workflows/release.yml/badge.svg)](https://github.com/lookit/lookit-jspsych/actions/workflows/release.yml)
 
-Here is our mono-repo containing packages developed by Lookit to used with
+Here is our mono-repo containing packages developed by Lookit to be used with
 jsPsych on the lookit.mit.edu project.
 
 For those looking to use our jsPsych packages, please see our

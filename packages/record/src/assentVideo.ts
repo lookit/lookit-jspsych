@@ -16,7 +16,7 @@ const info = <const>{
   parameters: {
     /**
      * Locale code to use for translating all default text. The translation of
-     * button labels can be overriden by setting them directly via parameters.
+     * button labels can be overridden by setting them directly via parameters.
      */
     locale: { type: ParameterType.STRING, default: "en-us" },
     /**
