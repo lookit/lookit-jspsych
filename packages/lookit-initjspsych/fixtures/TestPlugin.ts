@@ -68,7 +68,7 @@ class TestPlugin implements ChsJsPsychPlugin<typeof testPluginInfo> {
    * Resolves the promise returned by `trial()` with the provided `result` or
    * `TestPlugin.defaultTrialResult` if no `result` object was passed.
    *
-   * @param result - Object with key/values to be added as the the data.
+   * @param result - Object with key/values to be added as the data.
    */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   public static async finishTrial(result?: Record<string, any>) {

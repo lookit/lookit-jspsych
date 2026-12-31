@@ -75,7 +75,7 @@ export class ExistingRecordingError extends Error {
 }
 
 /**
- * Error thrown when trying to to stop the recorder and the stop promise doesn't
+ * Error thrown when trying to stop the recorder and the stop promise doesn't
  * exist.
  */
 export class NoStopPromiseError extends Error {

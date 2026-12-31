@@ -28,7 +28,7 @@ following language codes:
 
 ## Consent Survey
 
-The Consent Survey will will give you two things out of the box:
+The Consent Survey will give you two things out of the box:
 
 - The API Response flags for `survey_consent` and `completed_consent_frame` will
   be set when the survey is completed.
