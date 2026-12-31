@@ -85,9 +85,8 @@ export default class TrialRecordExtension implements JsPsychExtension {
   public async initialize(params?: Parameters) {
     await new Promise<void>((resolve) => {
       // set parameter defaults
-      this.uploadMsg = params?.wait_for_upload_message
-        ? params.wait_for_upload_message
-        : null;
+      // use ?? so that a blank string (no message) is kept
+      this.uploadMsg = params?.wait_for_upload_message ?? null;
       this.locale = params?.locale ? params.locale : "en-us";
       // null is a valid value - only set default if no parameter value was provided
       this.maxUploadSeconds =
@@ -111,7 +110,7 @@ export default class TrialRecordExtension implements JsPsychExtension {
     // is computed in on_finish (see trialStartTimestamp), by which point the
     // recording's stream-time reference has been set.
     this.trialStartTimestamp = performance.now();
-    if (startParams?.wait_for_upload_message) {
+    if (startParams?.wait_for_upload_message !== undefined) {
       this.uploadMsg = startParams.wait_for_upload_message;
     }
     if (startParams?.locale) {

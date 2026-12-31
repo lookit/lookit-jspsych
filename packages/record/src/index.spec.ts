@@ -183,6 +183,47 @@ test("Trial recording start with wait_for_upload_message parameter", async () =>
   expect(Recorder).toHaveBeenCalledTimes(1);
 });
 
+test("Trial recording's initialize with a blank wait_for_upload_message", async () => {
+  jest
+    .spyOn(Recorder.prototype, "stop")
+    .mockReturnValue({
+      stopped: new Promise(() => {}),
+      uploaded: new Promise(() => {}),
+    });
+  const trialRec = new Rec.TrialRecordExtension(initJsPsych());
+
+  await trialRec.initialize({ wait_for_upload_message: "" });
+  expect(trialRec["uploadMsg"]).toBe("");
+
+  trialRec.on_start();
+  trialRec.on_finish();
+  expect(global_display_el.innerHTML).toBe("");
+});
+
+test("Trial recording start with a blank or null wait_for_upload_message overrides initialize", async () => {
+  jest
+    .spyOn(Recorder.prototype, "stop")
+    .mockReturnValue({
+      stopped: new Promise(() => {}),
+      uploaded: new Promise(() => {}),
+    });
+  const trialRec = new Rec.TrialRecordExtension(initJsPsych());
+
+  await trialRec.initialize({ wait_for_upload_message: "Please wait..." });
+  trialRec.on_start({ wait_for_upload_message: "" });
+  expect(trialRec["uploadMsg"]).toBe("");
+  trialRec.on_finish();
+  expect(global_display_el.innerHTML).toBe("");
+
+  // null means "use the default message"
+  trialRec.on_start({ wait_for_upload_message: null });
+  expect(trialRec["uploadMsg"]).toBeNull();
+  trialRec.on_finish();
+  expect(global_display_el.innerHTML).toContain(
+    "uploading video, please wait...",
+  );
+});
+
 test("Trial recording stop/finish with default uploading msg in English", async () => {
   // control the recorder stop promise so that we can inspect the display before it resolves
   let resolveStop!: (value: string) => void;
