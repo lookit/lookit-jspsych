@@ -184,12 +184,10 @@ test("Trial recording start with wait_for_upload_message parameter", async () =>
 });
 
 test("Trial recording's initialize with a blank wait_for_upload_message", async () => {
-  jest
-    .spyOn(Recorder.prototype, "stop")
-    .mockReturnValue({
-      stopped: new Promise(() => {}),
-      uploaded: new Promise(() => {}),
-    });
+  jest.spyOn(Recorder.prototype, "stop").mockReturnValue({
+    stopped: new Promise(() => {}),
+    uploaded: new Promise(() => {}),
+  });
   const trialRec = new Rec.TrialRecordExtension(initJsPsych());
 
   await trialRec.initialize({ wait_for_upload_message: "" });
@@ -201,12 +199,10 @@ test("Trial recording's initialize with a blank wait_for_upload_message", async 
 });
 
 test("Trial recording start with a blank or null wait_for_upload_message overrides initialize", async () => {
-  jest
-    .spyOn(Recorder.prototype, "stop")
-    .mockReturnValue({
-      stopped: new Promise(() => {}),
-      uploaded: new Promise(() => {}),
-    });
+  jest.spyOn(Recorder.prototype, "stop").mockReturnValue({
+    stopped: new Promise(() => {}),
+    uploaded: new Promise(() => {}),
+  });
   const trialRec = new Rec.TrialRecordExtension(initJsPsych());
 
   await trialRec.initialize({ wait_for_upload_message: "Please wait..." });
